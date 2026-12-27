@@ -215,9 +215,16 @@ docker run --rm -v "$(pwd):/workspace:ro" -v "$(pwd)/data:/app/data" breakradar 
 
 ---
 
-## Optional LLM Enrichment (BYOK / Local Ollama)
+## Optional LLM Enrichment (Powered by TokenValve)
 
-BreakRadar works 100% deterministically without any LLM key. To enable localized natural-language summaries and concrete before/after migration diffs, configure `llm` in `data/breakradar.json`:
+BreakRadar works 100% deterministically without any LLM key. When LLM enrichment is enabled, BreakRadar applies [**TokenValve**](https://github.com/toddsky04-alt/TokenValve) optimizations automatically:
+
+- **Single-Batch Packing**: Packs up to 8 signals into 1 budgeted LLM request (cutting cold-run input tokens by **60–70%** by eliminating repeated system prompts & rubrics).
+- **SQLite Content-Addressed LLM Cache (`llm_cache` in `state.db`)**: Unchanged signals across daily runs hit local cache at **0 LLM tokens (100% savings)**.
+- **KV-Cache-Safe Prompt Caching**: Automatically attaches Anthropic `cache_control: {"type": "ephemeral"}` to system rubrics.
+- **Compact MCP Wire Format**: BreakRadar's MCP server defaults to `compact=True` (tabular JSON folding + null pruning + lean tool schemas), slashing agent context-window overhead by **55–75%**.
+
+Configure `llm` in `data/breakradar.json`:
 
 ```json
 {

@@ -48,7 +48,7 @@ def run_pipeline(
     )
     report.collector_notes.extend(collect_notes)
 
-    llm_notes = enrich_report_with_llm(report, profile=profile, llm_cfg=config.llm)
+    llm_notes = enrich_report_with_llm(report, profile=profile, llm_cfg=config.llm, state_db=state_db)
     report.collector_notes.extend(llm_notes)
 
     written: dict[str, str] = {}

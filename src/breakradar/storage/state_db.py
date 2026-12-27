@@ -53,7 +53,46 @@ class StateDB:
                     signal_count INTEGER NOT NULL,
                     executive_summary TEXT
                 );
+
+                CREATE TABLE IF NOT EXISTS llm_cache (
+                    cache_key TEXT PRIMARY KEY,
+                    summary TEXT NOT NULL,
+                    migration_diff TEXT NOT NULL DEFAULT '',
+                    model TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    hit_count INTEGER NOT NULL DEFAULT 0
+                );
                 """
+            )
+
+    def llm_cache_get(self, cache_key: str) -> dict[str, Any] | None:
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT summary, migration_diff, model, hit_count FROM llm_cache WHERE cache_key = ?",
+                (cache_key,),
+            ).fetchone()
+            if not row:
+                return None
+            conn.execute(
+                "UPDATE llm_cache SET hit_count = hit_count + 1 WHERE cache_key = ?",
+                (cache_key,),
+            )
+            return dict(row)
+
+    def llm_cache_put(self, cache_key: str, summary: str, migration_diff: str, model: str) -> None:
+        now = datetime.now(timezone.utc).isoformat()
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO llm_cache (cache_key, summary, migration_diff, model, created_at, hit_count)
+                VALUES (?, ?, ?, ?, ?, 0)
+                ON CONFLICT(cache_key) DO UPDATE SET
+                    summary = excluded.summary,
+                    migration_diff = excluded.migration_diff,
+                    model = excluded.model,
+                    created_at = excluded.created_at
+                """,
+                (cache_key, summary, migration_diff, model, now),
             )
 
     def get_baseline(self, repo_name: str, dep_key: str) -> dict[str, Any] | None:

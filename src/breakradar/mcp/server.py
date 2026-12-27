@@ -1,4 +1,4 @@
-"""Zero-dependency Model Context Protocol (MCP) JSON-RPC 2.0 stdio server for BreakRadar."""
+"""Zero-dependency TokenValve-optimized MCP JSON-RPC 2.0 stdio server for BreakRadar."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from breakradar import __version__
+from breakradar.ai.token_optimizer import compact_json_str
 from breakradar.config import load_config
 from breakradar.models import SignalCategory
 from breakradar.pipeline import run_pipeline
@@ -15,70 +16,61 @@ from breakradar.profiles import list_profiles, load_profile
 from breakradar.scanner.repo import scan_target
 from breakradar.storage.state_db import StateDB
 
+# Compact TokenValve-style MCP tool schemas (minimizes per-turn context-window overhead)
 MCP_TOOLS: list[dict[str, Any]] = [
     {
         "name": "scan_repository",
-        "description": (
-            "Scan a local codebase or GitHub repository (owner/repo) for callsite-verified upstream "
-            "breaking changes, OSV security advisories, SPDX license drift, and AI model/runtime sunsets."
-        ),
+        "description": "Scan local path or GitHub owner/repo for breaking callsites, CVEs, license drift & sunsets.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "target": {"type": "string", "description": "Local directory path or GitHub owner/repo"},
-                "profile": {
-                    "type": "string",
-                    "description": "Scoring profile (production-strict, indie-shipper, security-first, ai-app, oss-maintainer)",
-                    "default": "production-strict",
-                },
-                "language": {"type": "string", "description": "Output language (en, ko, zh, ja)", "default": "en"},
-                "offline": {"type": "boolean", "description": "Run offline using static AST + sunset registry only", "default": False},
+                "target": {"type": "string", "description": "Local path or owner/repo"},
+                "profile": {"type": "string", "default": "production-strict"},
+                "language": {"type": "string", "default": "en"},
+                "offline": {"type": "boolean", "default": False},
+                "compact": {"type": "boolean", "default": True, "description": "Compact tabular JSON output"},
             },
             "required": ["target"],
         },
     },
     {
         "name": "inspect_codebase_surface",
-        "description": (
-            "Fast offline static AST scan returning all manifests, dependencies, hardcoded AI model IDs, "
-            "Docker base images, GitHub Actions, and exact source callsites."
-        ),
+        "description": "Offline AST scan of manifests, dependencies, AI model IDs, Docker/CI & callsites.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "target": {"type": "string", "description": "Local directory path or GitHub owner/repo"},
+                "target": {"type": "string"},
                 "include_dev": {"type": "boolean", "default": False},
+                "compact": {"type": "boolean", "default": True},
             },
             "required": ["target"],
         },
     },
     {
         "name": "check_sunset_countdowns",
-        "description": (
-            "Check hardcoded AI models (OpenAI/Anthropic/Gemini), runtimes, Docker images, and GitHub Actions "
-            "runners for retired or upcoming EOL/sunset dates with exact file:line locations."
-        ),
+        "description": "Find retired or upcoming AI model, runtime, Docker & CI runner EOL dates with file:line.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "target": {"type": "string", "description": "Local directory path or GitHub owner/repo"},
+                "target": {"type": "string"},
                 "offline": {"type": "boolean", "default": False},
+                "compact": {"type": "boolean", "default": True},
             },
             "required": ["target"],
         },
     },
     {
         "name": "list_profiles",
-        "description": "List available BreakRadar editorial profiles, thresholds, and category weights.",
+        "description": "List BreakRadar editorial profiles and weights.",
         "inputSchema": {"type": "object", "properties": {}},
     },
     {
         "name": "get_scan_history",
-        "description": "Return recent BreakRadar scan summaries recorded in the local SQLite state store.",
+        "description": "Recent BreakRadar scan summaries from local SQLite state.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "repo_name": {"type": "string", "description": "Optional repository name filter"},
+                "repo_name": {"type": "string"},
                 "data_dir": {"type": "string", "default": "data"},
                 "limit": {"type": "integer", "default": 10},
             },
@@ -164,18 +156,19 @@ def handle_jsonrpc_request(msg: dict[str, Any]) -> dict[str, Any] | None:
     if method == "tools/call":
         tool_name = str(params.get("name") or "")
         args = params.get("arguments") or {}
+        use_compact = bool(args.get("compact", True))
         try:
             result_obj = handle_tool_call(tool_name, args)
+            text_out = (
+                compact_json_str(result_obj)
+                if use_compact
+                else json.dumps(result_obj, indent=2, ensure_ascii=False)
+            )
             return {
                 "jsonrpc": "2.0",
                 "id": req_id,
                 "result": {
-                    "content": [
-                        {
-                            "type": "text",
-                            "text": json.dumps(result_obj, indent=2, ensure_ascii=False),
-                        }
-                    ],
+                    "content": [{"type": "text", "text": text_out}],
                     "isError": False,
                 },
             }
@@ -197,7 +190,6 @@ def handle_jsonrpc_request(msg: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def _read_message(stream) -> tuple[dict[str, Any] | None, bool]:
-    """Read either newline-delimited JSON or LSP/MCP Content-Length framed JSON."""
     line = stream.readline()
     if not line:
         return None, False
@@ -208,7 +200,6 @@ def _read_message(stream) -> tuple[dict[str, Any] | None, bool]:
 
     if decoded.lower().startswith("content-length:"):
         length = int(decoded.split(":", 1)[1].strip())
-        # Consume remaining header lines until blank line
         while True:
             hdr = stream.readline()
             if not hdr or hdr in (b"\r\n", b"\n"):
@@ -220,7 +211,7 @@ def _read_message(stream) -> tuple[dict[str, Any] | None, bool]:
 
 
 def _write_message(stream, payload: dict[str, Any], use_content_length: bool) -> None:
-    raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     if use_content_length:
         header = f"Content-Length: {len(raw)}\r\n\r\n".encode("ascii")
         stream.write(header + raw)
