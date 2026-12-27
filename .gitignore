@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local BreakRadar state & secrets
+.env
+data/breakradar.json
+data/state.db
+data/briefings/
+*.sarif
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

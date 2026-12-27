@@ -1,0 +1,24 @@
+{
+  "display_name": "AI & Agent App",
+  "description": "Built for LLM & agent applications: elevates AI model shutdowns, SDK breaking changes (openai/anthropic/google-genai/mcp), and token/API deprecations.",
+  "min_score": 3.0,
+  "max_signals": 30,
+  "sunset_horizon_days": 240,
+  "weights": {
+    "verified_breaking": 1.2,
+    "likely_breaking": 1.0,
+    "security_cve": 1.05,
+    "sunset_eol": 1.15,
+    "license_drift": 1.0,
+    "maintainer_risk": 0.85,
+    "ai_model_sunset": 1.45
+  },
+  "category_quotas": {
+    "sunset_eol": 12,
+    "breaking_change": 12,
+    "security_cve": 8,
+    "license_drift": 5,
+    "maintainer_risk": 5
+  },
+  "focus_ecosystems": ["AIModel", "PyPI", "npm"]
+}

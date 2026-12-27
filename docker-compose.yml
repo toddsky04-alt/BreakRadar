@@ -1,0 +1,14 @@
+services:
+  breakradar:
+    build: .
+    environment:
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - BREAKRADAR_WEBHOOK_URL=${BREAKRADAR_WEBHOOK_URL:-}
+    volumes:
+      - .:/workspace:ro
+      - ./data:/app/data
+      - ./profiles:/app/profiles:ro
+    command: ["scan", "/workspace", "--profile", "production-strict"]

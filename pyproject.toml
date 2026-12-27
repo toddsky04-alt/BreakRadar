@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "breakradar"
+version = "1.0.0"
+description = "Your codebase-aware upstream breaking-change, deprecation, license-drift & security radar."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "BreakRadar Contributors" }]
+keywords = [
+    "radar",
+    "breaking-changes",
+    "dependencies",
+    "ast",
+    "callsite",
+    "deprecation",
+    "eol",
+    "security",
+    "osv",
+    "license-drift",
+    "mcp",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+breakradar = "breakradar.cli:main"
+breakradar-wizard = "breakradar.wizard:main"
+breakradar-mcp = "breakradar.mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/toddsky04-alt/BreakRadar"
+Repository = "https://github.com/toddsky04-alt/BreakRadar"
+Issues = "https://github.com/toddsky04-alt/BreakRadar/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+breakradar = ["builtin_data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,308 @@
+{
+  "_meta": {
+    "description": "Curated official AI model, API, and GitHub Actions runner sunset & deprecation registry.",
+    "updated": "2026-12-27",
+    "sources": [
+      "https://developers.openai.com/api/docs/deprecations",
+      "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "https://aistudio.google.com/docs/deprecations",
+      "https://github.com/actions/runner-images"
+    ]
+  },
+  "ai_models": {
+    "gpt-4o-mini-tts": {
+      "provider": "OpenAI",
+      "sunset_date": "2027-01-06",
+      "replacement": "gpt-5-mini-tts or latest audio model",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "gpt-4o-mini-tts-2025-03-20": {
+      "provider": "OpenAI",
+      "sunset_date": "2027-01-06",
+      "replacement": "latest OpenAI TTS model",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "gpt-4o-mini-tts-2025-12-15": {
+      "provider": "OpenAI",
+      "sunset_date": "2027-01-06",
+      "replacement": "latest OpenAI TTS model",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "gpt-4o": {
+      "provider": "OpenAI",
+      "sunset_date": "2027-01-14",
+      "replacement": "gpt-5.1 or latest flagship model",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "gpt-4o-2024-05-13": {
+      "provider": "OpenAI",
+      "sunset_date": "2026-04-03",
+      "replacement": "gpt-5.1 or latest flagship model",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "gpt-4o-2024-08-06": {
+      "provider": "OpenAI",
+      "sunset_date": "2027-01-14",
+      "replacement": "gpt-5.1 or latest flagship model",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "gpt-4o-2024-11-20": {
+      "provider": "OpenAI",
+      "sunset_date": "2027-01-14",
+      "replacement": "gpt-5.1 or latest flagship model",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "gpt-4o-mini": {
+      "provider": "OpenAI",
+      "sunset_date": "2027-01-14",
+      "replacement": "gpt-5-mini or latest compact model",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "gpt-4o-mini-2024-07-18": {
+      "provider": "OpenAI",
+      "sunset_date": "2027-01-14",
+      "replacement": "gpt-5-mini or latest compact model",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "gpt-4.1": {
+      "provider": "OpenAI",
+      "sunset_date": "2027-01-14",
+      "replacement": "gpt-5.1 or latest flagship model",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "gpt-4.1-2025-04-14": {
+      "provider": "OpenAI",
+      "sunset_date": "2027-01-14",
+      "replacement": "gpt-5.1 or latest flagship model",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "gpt-4-0613": {
+      "provider": "OpenAI",
+      "sunset_date": "2026-10-01",
+      "replacement": "gpt-5.1",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "gpt-3.5-turbo": {
+      "provider": "OpenAI",
+      "sunset_date": "2026-10-01",
+      "replacement": "gpt-5-mini",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "gpt-3.5-turbo-0125": {
+      "provider": "OpenAI",
+      "sunset_date": "2026-10-01",
+      "replacement": "gpt-5-mini",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "gpt-5": {
+      "provider": "OpenAI",
+      "sunset_date": "2026-12-11",
+      "replacement": "gpt-5.1 or latest flagship model",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "o1-preview": {
+      "provider": "OpenAI",
+      "sunset_date": "2025-07-28",
+      "replacement": "o3 / latest reasoning model",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "o1-mini": {
+      "provider": "OpenAI",
+      "sunset_date": "2025-10-27",
+      "replacement": "o4-mini / latest compact reasoning model",
+      "source_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "claude-3-opus-20240229": {
+      "provider": "Anthropic",
+      "sunset_date": "2026-01-05",
+      "replacement": "claude-opus-4-6 or latest Claude Opus",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    "claude-3-5-sonnet-20240620": {
+      "provider": "Anthropic",
+      "sunset_date": "2025-10-28",
+      "replacement": "claude-sonnet-4-6 or latest Claude Sonnet",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    "claude-3-5-sonnet-20241022": {
+      "provider": "Anthropic",
+      "sunset_date": "2025-10-28",
+      "replacement": "claude-sonnet-4-6 or latest Claude Sonnet",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    "claude-3-5-haiku-20241022": {
+      "provider": "Anthropic",
+      "sunset_date": "2026-07-05",
+      "replacement": "claude-haiku-4-5-20251001",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    "claude-3-7-sonnet-20250219": {
+      "provider": "Anthropic",
+      "sunset_date": "2026-05-11",
+      "replacement": "claude-sonnet-4-6 or claude-sonnet-5-5",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    "claude-opus-4-1-20250805": {
+      "provider": "Anthropic",
+      "sunset_date": "2026-08-05",
+      "replacement": "claude-opus-4-6 or latest Claude Opus",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    "claude-sonnet-4-5-20250929": {
+      "provider": "Anthropic",
+      "sunset_date": "2026-11-30",
+      "replacement": "claude-sonnet-4-6 or claude-sonnet-5-5",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    "claude-sonnet-4-5": {
+      "provider": "Anthropic",
+      "sunset_date": "2026-11-30",
+      "replacement": "claude-sonnet-4-6 or claude-sonnet-5-5",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    "claude-opus-4-5-20251101": {
+      "provider": "Anthropic",
+      "sunset_date": "2027-01-22",
+      "replacement": "claude-opus-4-6 or latest Claude Opus",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    "claude-opus-4-5": {
+      "provider": "Anthropic",
+      "sunset_date": "2027-01-22",
+      "replacement": "claude-opus-4-6 or latest Claude Opus",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    "gemini-1.0-pro": {
+      "provider": "Google",
+      "sunset_date": "2025-04-29",
+      "replacement": "gemini-3.8-flash or latest Gemini model",
+      "source_url": "https://aistudio.google.com/docs/deprecations"
+    },
+    "gemini-1.5-pro": {
+      "provider": "Google",
+      "sunset_date": "2025-09-29",
+      "replacement": "gemini-3.8-flash or latest Gemini Pro",
+      "source_url": "https://aistudio.google.com/docs/deprecations"
+    },
+    "gemini-1.5-flash": {
+      "provider": "Google",
+      "sunset_date": "2025-09-29",
+      "replacement": "gemini-3.8-flash or latest Gemini Flash",
+      "source_url": "https://aistudio.google.com/docs/deprecations"
+    },
+    "gemini-2.0-flash": {
+      "provider": "Google",
+      "sunset_date": "2026-06-01",
+      "replacement": "gemini-3.6-flash or gemini-3.8-flash",
+      "source_url": "https://aistudio.google.com/docs/deprecations"
+    },
+    "gemini-2.0-flash-lite": {
+      "provider": "Google",
+      "sunset_date": "2026-06-01",
+      "replacement": "gemini-3.1-flash-lite",
+      "source_url": "https://aistudio.google.com/docs/deprecations"
+    },
+    "gemini-2.5-pro": {
+      "provider": "Google",
+      "sunset_date": "2026-12-01",
+      "replacement": "gemini-3.8-flash or latest Gemini Pro",
+      "source_url": "https://aistudio.google.com/docs/deprecations"
+    },
+    "gemini-2.5-flash": {
+      "provider": "Google",
+      "sunset_date": "2026-12-01",
+      "replacement": "gemini-3.8-flash",
+      "source_url": "https://aistudio.google.com/docs/deprecations"
+    },
+    "gemini-4-argon": {
+      "provider": "Google",
+      "sunset_date": "2026-12-15",
+      "replacement": "latest stable Gemini model",
+      "source_url": "https://aistudio.google.com/docs/deprecations"
+    }
+  },
+  "github_runners": {
+    "ubuntu-20.04": {
+      "sunset_date": "2025-04-15",
+      "replacement": "ubuntu-24.04",
+      "source_url": "https://github.com/actions/runner-images"
+    },
+    "ubuntu-22.04": {
+      "sunset_date": "2027-04-01",
+      "replacement": "ubuntu-24.04",
+      "source_url": "https://github.com/actions/runner-images"
+    },
+    "macos-12": {
+      "sunset_date": "2024-12-03",
+      "replacement": "macos-15",
+      "source_url": "https://github.com/actions/runner-images"
+    },
+    "macos-13": {
+      "sunset_date": "2025-12-04",
+      "replacement": "macos-15",
+      "source_url": "https://github.com/actions/runner-images"
+    },
+    "macos-14": {
+      "sunset_date": "2027-03-01",
+      "replacement": "macos-15",
+      "source_url": "https://github.com/actions/runner-images"
+    },
+    "windows-2019": {
+      "sunset_date": "2025-06-30",
+      "replacement": "windows-2025",
+      "source_url": "https://github.com/actions/runner-images"
+    },
+    "windows-2022": {
+      "sunset_date": "2027-04-01",
+      "replacement": "windows-2025",
+      "source_url": "https://github.com/actions/runner-images"
+    }
+  },
+  "deprecated_github_actions": {
+    "actions/checkout@v2": {
+      "sunset_date": "2025-06-01",
+      "replacement": "actions/checkout@v4",
+      "reason": "Node 16 action runtime removed on GitHub-hosted runners."
+    },
+    "actions/checkout@v3": {
+      "sunset_date": "2026-06-01",
+      "replacement": "actions/checkout@v4",
+      "reason": "Node 16/legacy runtime deprecation; migrate to v4."
+    },
+    "actions/setup-node@v2": {
+      "sunset_date": "2025-06-01",
+      "replacement": "actions/setup-node@v4",
+      "reason": "Legacy Node runtime deprecated."
+    },
+    "actions/setup-node@v3": {
+      "sunset_date": "2026-06-01",
+      "replacement": "actions/setup-node@v4",
+      "reason": "Legacy Node runtime deprecated."
+    },
+    "actions/setup-python@v3": {
+      "sunset_date": "2025-06-01",
+      "replacement": "actions/setup-python@v5",
+      "reason": "Legacy Node runtime deprecated."
+    },
+    "actions/setup-python@v4": {
+      "sunset_date": "2026-06-01",
+      "replacement": "actions/setup-python@v5",
+      "reason": "Migrate to v5 for Node 20+ runner compatibility."
+    },
+    "actions/upload-artifact@v3": {
+      "sunset_date": "2025-01-30",
+      "replacement": "actions/upload-artifact@v4",
+      "reason": "Artifact v3 backend shut down by GitHub."
+    },
+    "actions/download-artifact@v3": {
+      "sunset_date": "2025-01-30",
+      "replacement": "actions/download-artifact@v4",
+      "reason": "Artifact v3 backend shut down by GitHub."
+    },
+    "actions/cache@v3": {
+      "sunset_date": "2025-04-15",
+      "replacement": "actions/cache@v4",
+      "reason": "Legacy Actions Cache service v1 deprecated."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "display_name": "Security & Supply Chain",
+  "description": "Security & compliance focus: prioritizes OSV CVEs, SPDX license rug-pulls, archived maintainers, and deprecated CI actions.",
+  "min_score": 2.5,
+  "max_signals": 50,
+  "sunset_horizon_days": 365,
+  "weights": {
+    "verified_breaking": 0.95,
+    "likely_breaking": 0.85,
+    "security_cve": 1.4,
+    "sunset_eol": 1.15,
+    "license_drift": 1.4,
+    "maintainer_risk": 1.25,
+    "ai_model_sunset": 0.95
+  },
+  "category_quotas": {
+    "security_cve": 20,
+    "license_drift": 12,
+    "maintainer_risk": 10,
+    "sunset_eol": 10,
+    "breaking_change": 10
+  },
+  "focus_ecosystems": []
+}

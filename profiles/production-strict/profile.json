@@ -1,0 +1,24 @@
+{
+  "display_name": "Production Strict",
+  "description": "Zero-downtime focus: verified breaking callsites, imminent sunsets (<90d), critical CVEs, and license rug-pulls.",
+  "min_score": 3.5,
+  "max_signals": 35,
+  "sunset_horizon_days": 180,
+  "weights": {
+    "verified_breaking": 1.25,
+    "likely_breaking": 1.0,
+    "security_cve": 1.2,
+    "sunset_eol": 1.15,
+    "license_drift": 1.15,
+    "maintainer_risk": 0.9,
+    "ai_model_sunset": 1.2
+  },
+  "category_quotas": {
+    "breaking_change": 15,
+    "security_cve": 12,
+    "sunset_eol": 10,
+    "license_drift": 8,
+    "maintainer_risk": 6
+  },
+  "focus_ecosystems": []
+}

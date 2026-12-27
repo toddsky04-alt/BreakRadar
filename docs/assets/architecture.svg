@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" width="1080" height="420">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#131c36"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f1f5f9; }
+      .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #94a3b8; }
+      .box-title { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #e2e8f0; }
+      .box-item { font: 400 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #cbd5e1; }
+      .tag { font: 700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0b1020; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="420" rx="16" fill="url(#bgGrad)"/>
+  <text x="36" y="42" class="title">BreakRadar Architecture — Codebase-Aware Upstream Risk Pipeline</text>
+  <text x="36" y="62" class="sub">Zero-dependency core · Multi-language AST callsites · Resilient 3-tier GitHub &amp; registry collectors · Horizon-style Markdown profiles</text>
+
+  <!-- Stage 1: Codebase Scanner -->
+  <rect x="36" y="92" width="215" height="270" rx="12" fill="#121a33" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="48" y="104" width="84" height="18" rx="9" fill="#38bdf8"/>
+  <text x="60" y="116" class="tag">1. SCANNER</text>
+  <text x="48" y="142" class="box-title">Codebase Surface</text>
+  <text x="48" y="168" class="box-item">• Python AST calls &amp; kwargs</text>
+  <text x="48" y="190" class="box-item">• JS/TS ESM + JSX props</text>
+  <text x="48" y="212" class="box-item">• Go &amp; Rust symbols</text>
+  <text x="48" y="234" class="box-item">• pyproject / uv.lock</text>
+  <text x="48" y="256" class="box-item">• package.json / lock</text>
+  <text x="48" y="278" class="box-item">• Dockerfile / Compose</text>
+  <text x="48" y="300" class="box-item">• .github/workflows</text>
+  <text x="48" y="322" class="box-item">• Hardcoded AI Models</text>
+  <text x="48" y="346" class="sub">Local path or owner/repo</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="251" y1="225" x2="287" y2="225" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Collectors -->
+  <rect x="292" y="92" width="215" height="270" rx="12" fill="#121a33" stroke="#22d3ee" stroke-width="1.5"/>
+  <rect x="304" y="104" width="96" height="18" rx="9" fill="#22d3ee"/>
+  <text x="315" y="116" class="tag">2. COLLECTORS</text>
+  <text x="304" y="142" class="box-title">Upstream Feeds</text>
+  <text x="304" y="168" class="box-item">• PyPI / npm / Go / Cargo</text>
+  <text x="304" y="190" class="box-item">• GitHub Releases Window</text>
+  <text x="304" y="212" class="box-item">  (Token → gh → Atom XML)</text>
+  <text x="304" y="234" class="box-item">• OSV.dev Batch CVEs</text>
+  <text x="304" y="256" class="box-item">• endoflife.date API</text>
+  <text x="304" y="278" class="box-item">• SPDX License Metadata</text>
+  <text x="304" y="300" class="box-item">• AI Model Sunset DB</text>
+  <text x="304" y="322" class="box-item">• Archived / Deprecated</text>
+  <text x="304" y="346" class="sub">Concurrent + --offline mode</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="507" y1="225" x2="543" y2="225" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: Blast Radius Engine -->
+  <rect x="548" y="92" width="236" height="270" rx="12" fill="#161d3a" stroke="url(#accentGrad)" stroke-width="2"/>
+  <rect x="560" y="104" width="114" height="18" rx="9" fill="#c084fc"/>
+  <text x="570" y="116" class="tag">3. BLAST ENGINE</text>
+  <text x="560" y="142" class="box-title">Callsite Verification</text>
+  <text x="560" y="168" class="box-item">★ AST Symbol/Kwarg Match</text>
+  <text x="560" y="190" class="box-item">• Safe No-Op Separation</text>
+  <text x="560" y="212" class="box-item">• CVE Callsite Reachability</text>
+  <text x="560" y="234" class="box-item">• SQLite License Drift DB</text>
+  <text x="560" y="256" class="box-item">• Sunset Urgency Scoring</text>
+  <text x="560" y="278" class="box-item">• Markdown Profile Rubrics</text>
+  <text x="560" y="300" class="box-item">• Quota &amp; Dedup Balancing</text>
+  <text x="560" y="322" class="box-item">• Optional LLM Diffs (BYOK)</text>
+  <text x="560" y="346" class="sub">0–10 rubric score + file:line</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="784" y1="225" x2="820" y2="225" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: Delivery -->
+  <rect x="825" y="92" width="219" height="270" rx="12" fill="#121a33" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="837" y="104" width="90" height="18" rx="9" fill="#34d399"/>
+  <text x="848" y="116" class="tag">4. DELIVERY</text>
+  <text x="837" y="142" class="box-title">Actionable Channels</text>
+  <text x="837" y="168" class="box-item">• Terminal ANSI Briefing</text>
+  <text x="837" y="190" class="box-item">• Interactive HTML / Pages</text>
+  <text x="837" y="212" class="box-item">• Markdown Archive (EN/KO)</text>
+  <text x="837" y="234" class="box-item">• .ics Sunset Calendar</text>
+  <text x="837" y="256" class="box-item">• RSS 2.0 Feed (feed.xml)</text>
+  <text x="837" y="278" class="box-item">• SARIF 2.1.0 + CI Gate</text>
+  <text x="837" y="300" class="box-item">• Slack/Discord/TG/Feishu</text>
+  <text x="837" y="322" class="box-item">• MCP Server + Agent Skill</text>
+  <text x="837" y="346" class="sub">GitHub Actions &amp; Docker ready</text>
+
+  <text x="36" y="396" class="sub">github.com/toddsky04-alt/BreakRadar — Know which upstream releases actually fracture your code before you upgrade.</text>
+</svg>

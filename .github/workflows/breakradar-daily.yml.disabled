@@ -1,0 +1,58 @@
+# Rename this file to `breakradar-daily.yml` to enable automated daily upstream radar runs.
+name: BreakRadar Daily Briefing
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # Daily at 00:00 UTC (09:00 KST)
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "Editorial profile"
+        default: "production-strict"
+        required: false
+      lang:
+        description: "Briefing language (en, ko, zh, ja)"
+        default: "en"
+        required: false
+
+permissions:
+  contents: write
+  security-events: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install BreakRadar
+        run: pip install .
+
+      - name: Run BreakRadar Scan
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BREAKRADAR_WEBHOOK_URL: ${{ secrets.BREAKRADAR_WEBHOOK_URL }}
+        run: |
+          breakradar scan . \
+            --profile "${{ github.event.inputs.profile || 'production-strict' }}" \
+            --lang "${{ github.event.inputs.lang || 'en' }}" \
+            --format sarif \
+            --output data/briefings/breakradar.sarif \
+            --pages-dir docs/radar
+
+      - name: Upload SARIF to GitHub Security Tab
+        uses: github/codeql-action/upload-sarif@v3
+        if: always() && hashFiles('data/briefings/breakradar.sarif') != ''
+        with:
+          sarif_file: data/briefings/breakradar.sarif
+
+      - name: Upload Briefing Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: breakradar-briefings
+          path: data/briefings/

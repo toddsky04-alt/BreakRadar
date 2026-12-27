@@ -1,0 +1,24 @@
+{
+  "display_name": "OSS Maintainer",
+  "description": "Tailored for open-source library authors: emphasizes runtime EOL floors, GitHub Actions runner deprecations, and upstream license compatibility.",
+  "min_score": 3.0,
+  "max_signals": 40,
+  "sunset_horizon_days": 365,
+  "weights": {
+    "verified_breaking": 1.2,
+    "likely_breaking": 1.05,
+    "security_cve": 1.1,
+    "sunset_eol": 1.3,
+    "license_drift": 1.35,
+    "maintainer_risk": 1.0,
+    "ai_model_sunset": 0.9
+  },
+  "category_quotas": {
+    "breaking_change": 14,
+    "sunset_eol": 12,
+    "license_drift": 10,
+    "security_cve": 10,
+    "maintainer_risk": 6
+  },
+  "focus_ecosystems": []
+}
